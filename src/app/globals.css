@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --canvas: #070a12;
+  --card: rgba(255, 255, 255, 0.06);
+  --accent: #7c5cff;
+  --accent2: #22d3ee;
+  --text: #e2e8f0;
+  --muted: rgba(148, 163, 184, 0.7);
+  --glow: rgba(124, 92, 255, 0.35);
+  --hero-glow: radial-gradient(circle at top left, rgba(124, 92, 255, 0.35), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(34, 211, 238, 0.25), transparent 50%);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --canvas: #f8fafc;
+  --card: rgba(255, 255, 255, 0.9);
+  --accent: #5b21ff;
+  --accent2: #0ea5e9;
+  --text: #0f172a;
+  --muted: rgba(71, 85, 105, 0.75);
+  --glow: rgba(91, 33, 255, 0.25);
+  --hero-glow: radial-gradient(circle at top left, rgba(91, 33, 255, 0.18), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.18), transparent 55%);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply antialiased;
+  background-color: var(--canvas);
+  color: var(--text);
+  background-image: var(--hero-glow);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+  z-index: 0;
+}
+
+.glass {
+  @apply border border-white/10 bg-card backdrop-blur-xl;
+}
+
+.section {
+  @apply scroll-mt-24 py-16 sm:py-20 lg:py-24;
+}
+
+.neon-text {
+  @apply text-transparent bg-clip-text bg-gradient-to-r from-accent to-accent2;
+}
+
+.hero-title {
+  @apply text-4xl font-semibold tracking-tight sm:text-6xl lg:text-7xl;
+}
+
+.glow-ring {
+  box-shadow: 0 0 60px var(--glow);
+}
+
+.text-primary {
+  color: var(--text);
+}
+
+.section-title {
+  @apply text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight;
+}
+
+.subtitle {
+  @apply text-sm uppercase tracking-[0.2em] text-slate-400;
+}
+
